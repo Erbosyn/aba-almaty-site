@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { useParams } from "next/navigation";
 import Link from "next/link";
 
 const serviceData: Record<string, {
@@ -66,9 +63,18 @@ const serviceData: Record<string, {
     }
 };
 
-export default function ServiceDetailPage() {
-    const { id } = useParams();
-    const service = serviceData[id as string];
+export async function generateStaticParams() {
+    return [
+        { id: "diagnosis" },
+        { id: "individual" },
+        { id: "groups" },
+        { id: "parents" },
+    ];
+}
+
+export default async function ServiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    const service = serviceData[id];
 
     if (!service) {
         return (
@@ -146,16 +152,6 @@ export default function ServiceDetailPage() {
                     </div>
                 </div>
             </div>
-
-            <style jsx>{`
-        @keyframes fade-in {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-          animation: fade-in 0.8s ease-out forwards;
-        }
-      `}</style>
         </div>
     );
 }
